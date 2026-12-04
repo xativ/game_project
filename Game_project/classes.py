@@ -79,25 +79,12 @@ class damage:
         print(f"You have died from the {self.name}. {self.description} It dealt {self.damage} damage.")
         return 0
 
-class place:
-    def __init__(self, name, description, actions):
-        self.name = name
-        self.description = description
-        self.actions = actions
+class option:
+    def __init__(self, text, outcome, next_place= None, one_time=False, conditional=None, action=None, visited=False):
+        self.text = text
+        self.outcome = outcome
+        self.next_place = next_place
+        self.one_time = one_time
+        self.conditional = conditional
+        self.action = action
 
-    def enter(self):
-        print(f"You enter the {self.name}. {self.description}")
-        for action in self.actions:
-            print(f"- {action}")
-
-    def decide_with_two_options(self, action):
-        if action in self.actions:
-            print(f"You decide to {action}.")
-        else:
-            print(f"You can't do that here.")
-
-    def decide_with_multiple_options(self, action):
-        if action in self.actions:
-            print(f"You decide to {action}.")
-        else:
-            print(f"You can't do that here.")
